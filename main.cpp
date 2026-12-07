@@ -270,7 +270,7 @@ void SelectRoom(vector<Room> *rooms) {
   int number_of_devices = getInt();
 
   // Access the selected room's device list.
-  auto &devices = (*rooms)[room_number - 1].Devices;
+  vector<Device> &devices = (*rooms)[room_number - 1].Devices;
   devices.clear();
 
   cout << "Enter the power rating for each device" << endl;
@@ -302,7 +302,7 @@ void ManualMode(vector<Room> *rooms) {
     return;
   }
 
-  auto &devices = (*rooms)[room - 1].Devices;
+  vector<Device> &devices = (*rooms)[room - 1].Devices;
   if (devices.empty()) {
     cout << "No devices in this room yet" << endl;
     return;
@@ -391,7 +391,7 @@ void TimerMode(vector<Room> *rooms) {
     return;
   }
 
-  auto &devices = (*rooms)[room - 1].Devices;
+  vector<Device> &devices = (*rooms)[room - 1].Devices;
   if (devices.empty()) {
     cout << "No devices in this room yet" << endl;
     return;
@@ -419,7 +419,7 @@ void TimerMode(vector<Room> *rooms) {
   }
 
   // Store the schedule in the selected device.
-  auto &d = devices[device - 1];
+  Device &d = devices[device - 1];
   d.OnTime = tOn;
   d.OffTime = tOff;
 
@@ -466,7 +466,7 @@ void EnquireStatus(vector<Room> *rooms) {
     return;
   }
 
-  auto &devices = (*rooms)[room - 1].Devices;
+  vector<Device> &devices = (*rooms)[room - 1].Devices;
   if (devices.empty()) {
     cout << "No devices in this room yet" << endl;
     this_thread::sleep_for(chrono::seconds(2));
@@ -483,7 +483,7 @@ void EnquireStatus(vector<Room> *rooms) {
     return;
   }
 
-  auto &d = devices[device - 1];
+  Device &d = devices[device - 1];
   time_t now = time(nullptr);
 
   // Determine the actual device status using its schedule or stored status.
@@ -514,11 +514,11 @@ void Reports(vector<Room> *rooms) {
   // Calculate the energy consumption of each room.
   for (int i = 1; i <= (int)rooms->size(); i++) {
     double roomEnergy = 0.0;
-    auto &devices = (*rooms)[i - 1].Devices;
+    vector<Device> &devices = (*rooms)[i - 1].Devices;
 
     // Calculate the energy consumed by every device in the room.
     for (int j = 1; j <= (int)devices.size(); j++) {
-      auto &d = devices[j - 1];
+      Device &d = devices[j - 1];
       roomEnergy += (d.PowerConsumption * getDeviceHours(d)) / 1000.0;
     }
 
@@ -560,11 +560,11 @@ void Trends(vector<Room> *rooms) {
   // Examine every room and its connected devices.
   for (int i = 1; i <= (int)rooms->size(); i++) {
     double roomEnergy = 0.0;
-    auto &devices = (*rooms)[i - 1].Devices;
+    vector<Device> &devices = (*rooms)[i - 1].Devices;
 
     // Calculate the energy consumption and operating hours of each device.
     for (int j = 1; j <= (int)devices.size(); j++) {
-      auto &d = devices[j - 1];
+      Device &d = devices[j - 1];
       double hrs = getDeviceHours(d);
       double energy = (d.PowerConsumption * hrs) / 1000.0;
       roomEnergy += energy;
