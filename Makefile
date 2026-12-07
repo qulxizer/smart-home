@@ -1,4 +1,4 @@
-.PHONY: build-run build run
+.PHONY: build-run build run test
 
 build-run: build run
 
@@ -8,3 +8,5 @@ build:
 
 run:
 	./build/app
+test:
+	 g++ -std=c++17 test.cpp -o test && ./test

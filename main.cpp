@@ -1,6 +1,13 @@
+/**
+ * @file main.cpp @brief mySmart Home console application for device control and
+ * energy tracking.
+ * @author Mahdi Husain, Amjad Saeed, Sofia Shehabi, Abdulla Abdulla
+ * @date 2026-12-07
+ */
 
 #include <chrono>
 #include <ctime>
+#include <iomanip>
 #include <iostream>
 #include <limits>
 #include <thread>
@@ -8,22 +15,32 @@
 
 using namespace std;
 
-// Structure to store the information of each smart home device.
+/**
+ * @brief Structure to store the information of each smart home device.
+ */
 struct Device {
   string ID;
   bool Status;
   time_t OnTime;
   time_t OffTime;
   int PowerConsumption;
+  double AccumulatedHours;
 };
 
-// Structure to represent a room and its connected devices.
+/**
+ * @brief Structure to represent a room and its connected devices.
+ */
 struct Room {
   int ID;
   vector<Device> Devices;
 };
 
-// Checks if the entered choice between the correct range.
+/**
+ * @brief Checks if the entered choice between the correct range.
+ * @param choice The user's entered choice.
+ * @param max The maximum allowed value.
+ * @return bool
+ */
 bool isInRange(int choice, int max) {
   if (choice > 0 && choice <= max) {
     return true;
@@ -31,7 +48,21 @@ bool isInRange(int choice, int max) {
   return false;
 }
 
-// Reads an integer by the user and checks if its valid or not.
+/**
+- @brief Pauses the program until the user presses Enter.
+- @return void
+ */
+void waitEnter() {
+#ifndef UNIT_TEST
+  cout << "Press Enter to continue..." << endl;
+  cin.get();
+#endif
+}
+
+/**
+ * @brief Reads an integer by the user and checks if its valid or not.
+ * @return int
+ */
 int getInt() {
   int value;
   while (!(cin >> value)) {
@@ -43,7 +74,10 @@ int getInt() {
   return value;
 }
 
-// Clears the console screen.
+/**
+ * @brief Clears the console screen.
+ * @return void
+ */
 void clearCout() { std::cout << "\033[2J\033[H" << std::flush; }
 
 // Function declarations.
@@ -61,7 +95,10 @@ void ModeSelectionMenu(vector<Room> *rooms);
 void ManualMode(vector<Room> *rooms);
 void SelectRoom(vector<Room> *Rooms);
 
-// Controls the main application and connects all program functions.
+/**
+ * @brief Controls the main application and connects all program functions.
+ * @return void
+ */
 void App() {
   vector<Room> Rooms = {};
   while (true) {
@@ -70,7 +107,7 @@ void App() {
     // Validate the main menu selection range.
     if (choice < 1 || choice > 4) {
       cout << "Please select a choice between 1-4" << endl;
-      this_thread::sleep_for(chrono::seconds(2));
+      waitEnter();
       continue;
     }
 
@@ -81,7 +118,7 @@ void App() {
         cout << "Unable to authenticate credentials This is possibly due to "
                 "incorrect entry of password"
              << endl;
-        this_thread::sleep_for(chrono::seconds(2));
+        waitEnter();
         continue;
       }
       SettingsMenu(&Rooms);
@@ -99,13 +136,21 @@ void App() {
   }
 }
 
-// Main entry point of the program.
+/**
+ * @brief Main entry point of the program.
+ * @return int
+ */
+#ifndef UNIT_TEST
 int main() {
   App();
   return 0;
 }
+#endif
 
-// Displays the main menu and current date and time.
+/**
+ * @brief Displays the main menu and current date and time.
+ * @return int
+ */
 int MainMenu() {
   clearCout();
   int choice = 0;
@@ -125,7 +170,10 @@ int MainMenu() {
   return choice;
 }
 
-// Checks the user's password and allows a maximum of three attempts.
+/**
+ * @brief Checks the user's password and allows a maximum of three attempts.
+ * @return bool
+ */
 bool Authenticate_User() {
   clearCout();
   int password = 0;
@@ -146,7 +194,11 @@ bool Authenticate_User() {
   return false;
 }
 
-// Displays the settings menu and handles the selected operation.
+/**
+ * @brief Displays the settings menu and handles the selected operation.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void SettingsMenu(vector<Room> *rooms) {
   while (true) {
     clearCout();
@@ -176,7 +228,11 @@ void SettingsMenu(vector<Room> *rooms) {
   }
 }
 
-// Allows the user to select between manual mode and timer mode.
+/**
+ * @brief Allows the user to select between manual mode and timer mode.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void ModeSelectionMenu(vector<Room> *rooms) {
   int choice = 0;
   cout << "Mode Selection Menu" << endl;
@@ -199,7 +255,10 @@ void ModeSelectionMenu(vector<Room> *rooms) {
   }
 }
 
-// recives the number of rooms from the user.
+/**
+ * @brief recives the number of rooms from the user.
+ * @return int
+ */
 int GetRoomCount() {
   int Num;
   cout << "Enter the number of rooms" << endl;
@@ -207,7 +266,11 @@ int GetRoomCount() {
   return Num;
 }
 
-// Displays the Initialize menu and handles the selected operation.
+/**
+ * @brief Displays the Initialize menu and handles the selected operation.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void InitializeMenu(vector<Room> *rooms) {
   clearCout();
   int choice = 0;
@@ -244,7 +307,11 @@ void InitializeMenu(vector<Room> *rooms) {
   }
 }
 
-// Selects a room and adds devices with their power ratings.
+/**
+ * @brief Selects a room and adds devices with their power ratings.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void SelectRoom(vector<Room> *rooms) {
   clearCout();
   // Displays a message if there is no rooms added.
@@ -285,7 +352,11 @@ void SelectRoom(vector<Room> *rooms) {
   }
 }
 
-// Allows the user to turn devices ON or OFF manually.
+/**
+ * @brief Allows the user to turn devices ON or OFF manually.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void ManualMode(vector<Room> *rooms) {
   // asks the user to add rooms if there is no rooms entered.
   if (rooms->empty()) {
@@ -325,24 +396,37 @@ void ManualMode(vector<Room> *rooms) {
   // Validate the selected device operation.
   if (!isInRange(status, 3)) {
     cout << "Please press either 1 or 2" << endl;
-    this_thread::sleep_for(chrono::seconds(3));
+    waitEnter();
+
     return;
   }
 
   // Update the device status and record the operation time.
+  Device &d = devices[device - 1];
   switch (status) {
   case 1:
-    devices[device - 1].Status = true;
-    devices[device - 1].OnTime = time(nullptr);
+    if (!d.Status) { // don't reset timer if already ON
+      d.Status = true;
+      d.OnTime = time(nullptr);
+      d.OffTime = 0;
+    }
     cout << "Room No " << room << " & Device No " << device << " is ON" << endl;
-    this_thread::sleep_for(chrono::seconds(3));
+    waitEnter();
+
     break;
   case 2:
-    devices[device - 1].Status = false;
-    devices[device - 1].OffTime = time(nullptr);
+    if (d.Status && d.OnTime > 0) {
+      double sec = difftime(time(nullptr), d.OnTime);
+      if (sec > 0)
+        d.AccumulatedHours += sec / 3600.0;
+    }
+    d.Status = false;
+    d.OnTime = 0;
+    d.OffTime = 0;
     cout << "Room No " << room << " & Device No " << device << " is OFF"
          << endl;
-    this_thread::sleep_for(chrono::seconds(3));
+    waitEnter();
+
     break;
   default:
     cout << "Incorrect choice" << endl;
@@ -350,7 +434,10 @@ void ManualMode(vector<Room> *rooms) {
   }
 }
 
-// Reads and validates the ON/OFF time entered in 24-hour format.
+/**
+ * @brief Reads and validates the ON/OFF time entered in 24-hour format.
+ * @return time_t
+ */
 time_t getTimeInput() {
   int hour, min;
   while (true) {
@@ -375,7 +462,11 @@ time_t getTimeInput() {
   }
 }
 
-// Controls a device automatically according to a scheduled time.
+/**
+ * @brief Controls a device automatically according to a scheduled time.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void TimerMode(vector<Room> *rooms) {
   if (rooms->empty()) {
     cout << "Please add rooms first" << endl;
@@ -422,6 +513,7 @@ void TimerMode(vector<Room> *rooms) {
   Device &d = devices[device - 1];
   d.OnTime = tOn;
   d.OffTime = tOff;
+  d.AccumulatedHours = getDeviceHours(d);
 
   // Determine the device status based on the current time.
   time_t now = time(nullptr);
@@ -431,28 +523,36 @@ void TimerMode(vector<Room> *rooms) {
   double hours = difftime(tOff, tOn) / 3600.0;
   cout << "The Room No " << room << " & Device No " << device
        << " will be ON for " << hours << " hours" << endl;
-  this_thread::sleep_for(chrono::seconds(3));
+  waitEnter();
 }
 
-// Calculates the total operating hours of a device.
+/**
+ * @brief Calculates the total operating hours of a device.
+ * @param d Reference to the Device struct.
+ * @return double
+ */
 double getDeviceHours(const Device &d) {
-  if (d.OnTime == 0)
-    return 0.0;
+  double total = d.AccumulatedHours;
 
-  // Use the OFF time if available; otherwise, use the current time.
-  time_t end = (d.OffTime > d.OnTime) ? d.OffTime : time(nullptr);
-  double sec = difftime(end, d.OnTime);
+  if (d.OnTime != 0) {
+    time_t end = (d.OffTime > d.OnTime) ? d.OffTime : time(nullptr);
+    double sec = difftime(end, d.OnTime);
+    if (sec > 0)
+      total += sec / 3600.0;
+  }
 
-  // Convert the operating duration from seconds to hours.
-  return (sec > 0) ? sec / 3600.0 : 0.0;
+  return total;
 }
-
-// Displays the current ON/OFF status of a selected device.
+/**
+ * @brief Displays the current ON/OFF status of a selected device.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void EnquireStatus(vector<Room> *rooms) {
   clearCout();
   if (rooms->empty()) {
     cout << "Please add rooms first" << endl;
-    this_thread::sleep_for(chrono::seconds(2));
+    waitEnter();
     return;
   }
 
@@ -462,14 +562,14 @@ void EnquireStatus(vector<Room> *rooms) {
   // Validate the selected room.
   if (room < 1 || room > (int)rooms->size()) {
     cout << "Room not in range" << endl;
-    this_thread::sleep_for(chrono::seconds(2));
+    waitEnter();
     return;
   }
 
   vector<Device> &devices = (*rooms)[room - 1].Devices;
   if (devices.empty()) {
     cout << "No devices in this room yet" << endl;
-    this_thread::sleep_for(chrono::seconds(2));
+    waitEnter();
     return;
   }
 
@@ -479,7 +579,7 @@ void EnquireStatus(vector<Room> *rooms) {
   // Validate the selected device.
   if (device < 1 || device > (int)devices.size()) {
     cout << "Device not in range" << endl;
-    this_thread::sleep_for(chrono::seconds(2));
+    waitEnter();
     return;
   }
 
@@ -497,15 +597,19 @@ void EnquireStatus(vector<Room> *rooms) {
   cin.get();
 }
 
-// Calculates and displays energy consumption and the estimated electricity
-// bill.
+/**
+ * @brief Calculates and displays energy consumption and the estimated
+ * electricity bill.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void Reports(vector<Room> *rooms) {
   clearCout();
   cout << "Welcome to mySmart Home\nReports\n" << endl;
 
   if (rooms->empty()) {
     cout << "No rooms configured." << endl;
-    this_thread::sleep_for(chrono::seconds(2));
+    waitEnter();
     return;
   }
 
@@ -522,33 +626,45 @@ void Reports(vector<Room> *rooms) {
       roomEnergy += (d.PowerConsumption * getDeviceHours(d)) / 1000.0;
     }
 
-    cout << "Energy consumed in Room-" << i << ": " << roomEnergy << " kWh"
-         << endl;
+    cout << "Energy consumed in Room-" << i << ": " << fixed << setprecision(3)
+         << roomEnergy << " kWh" << endl;
     totalEnergy += roomEnergy;
   }
 
-  // Determine the electricity rate based on total energy consumption.
-  double rate =
-      (totalEnergy <= 3000) ? 0.003 : (totalEnergy <= 5000 ? 0.009 : 0.016);
+  // Calculate tiered electricity usage cost (EWA Bahrain domestic subsidy).
+  double usageCost = 0.0;
+  if (totalEnergy <= 3000) {
+    usageCost = totalEnergy * 0.003;
+  } else if (totalEnergy <= 5000) {
+    usageCost = (3000 * 0.003) + ((totalEnergy - 3000) * 0.009);
+  } else {
+    usageCost =
+        (3000 * 0.003) + (2000 * 0.009) + ((totalEnergy - 5000) * 0.016);
+  }
 
   // Calculate the estimated bill including the fixed charge.
-  double costBD = (totalEnergy * rate) + 1.000;
+  double costBD = usageCost + 1.000;
 
   cout << "\nTotal Energy: " << totalEnergy << " kWh" << endl;
-  cout << "Estimated Bill (incl. 1.000 BD fixed): " << costBD << " BD" << endl;
+  cout << "Estimated Bill (incl. 1.000 BD fixed): " << fixed << setprecision(3)
+       << costBD << " BD" << endl;
   cout << "\nPress Enter to continue...";
   cin.get();
 }
 
-// Analyzes energy consumption and identifies the highest-consuming rooms and
-// devices.
+/**
+ * @brief Analyzes energy consumption and identifies the highest-consuming rooms
+ * and devices.
+ * @param rooms Pointer to the vector of Room structs.
+ * @return void
+ */
 void Trends(vector<Room> *rooms) {
   clearCout();
   cout << "Welcome to mySmart Home\nTrends\n" << endl;
 
   if (rooms->empty()) {
     cout << "No rooms configured." << endl;
-    this_thread::sleep_for(chrono::seconds(2));
+    waitEnter();
     return;
   }
 
