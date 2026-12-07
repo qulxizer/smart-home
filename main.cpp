@@ -348,15 +348,16 @@ void SelectRoom(vector<Room> *rooms) {
   vector<Device> &devices = (*rooms)[room_number - 1].Devices;
   devices.clear();
 
-  cout << "Enter the power rating for each device" << endl;
+  cout << "Enter the power rating for each device (in Watts):" << endl;
 
   // Add devices and store their power consumption values.
-  for (int i = 0; i < number_of_devices; i++) {
+  for (int i = 1; i <= number_of_devices; i++) {
     Device d = {};
+    cout << "Device " << i << " power (W): ";
     d.PowerConsumption = getInt();
     devices.push_back(d);
-    cout << "power for device number " << i + 1 << " = " << d.PowerConsumption
-         << endl;
+    cout << "Power for device number " << i << " = " << d.PowerConsumption
+         << " W" << endl;
   }
 }
 
