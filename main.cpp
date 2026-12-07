@@ -5,12 +5,11 @@
  * @date 2026-12-07
  */
 
-#include <chrono>
 #include <ctime>
 #include <iomanip>
 #include <iostream>
 #include <limits>
-#include <thread>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -49,8 +48,8 @@ bool isInRange(int choice, int max) {
 }
 
 /**
-- @brief Pauses the program until the user presses Enter.
-- @return void
+ * @brief Pauses the program until the user presses Enter.
+ * @return void
  */
 void waitEnter() {
 #ifndef UNIT_TEST
@@ -511,9 +510,9 @@ void TimerMode(vector<Room> *rooms) {
 
   // Store the schedule in the selected device.
   Device &d = devices[device - 1];
+  d.AccumulatedHours = getDeviceHours(d);
   d.OnTime = tOn;
   d.OffTime = tOff;
-  d.AccumulatedHours = getDeviceHours(d);
 
   // Determine the device status based on the current time.
   time_t now = time(nullptr);
