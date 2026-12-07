@@ -222,7 +222,11 @@ void SettingsMenu(vector<Room> *rooms) {
       ModeSelectionMenu(rooms);
       break;
     case 4:
+      waitEnter();
       return;
+    default:
+      cout << "Incorrect choice\n";
+      waitEnter();
     }
   }
 }
@@ -250,6 +254,7 @@ void ModeSelectionMenu(vector<Room> *rooms) {
     TimerMode(rooms);
     break;
   case 3:
+    waitEnter();
     return;
   }
 }
@@ -298,9 +303,11 @@ void InitializeMenu(vector<Room> *rooms) {
       SelectRoom(rooms);
       break;
     case 3:
+      waitEnter();
       return;
     default:
       cout << "incorrect choice" << endl;
+      waitEnter();
       return;
     }
   }
@@ -316,6 +323,7 @@ void SelectRoom(vector<Room> *rooms) {
   // Displays a message if there is no rooms added.
   if (rooms->size() < 1) {
     cout << "Please add rooms first" << endl;
+    waitEnter();
     return;
   }
 
@@ -329,6 +337,7 @@ void SelectRoom(vector<Room> *rooms) {
   // Validate the selected room number.
   if (!isInRange(room_number, rooms->size())) {
     cout << "Room not in range" << endl;
+    waitEnter();
     return;
   }
   // receive the number of devices for the selected room.
@@ -360,6 +369,7 @@ void ManualMode(vector<Room> *rooms) {
   // asks the user to add rooms if there is no rooms entered.
   if (rooms->empty()) {
     cout << "Please add rooms first" << endl;
+    waitEnter();
     return;
   }
   // asks the user to chose a room by number.
@@ -369,12 +379,14 @@ void ManualMode(vector<Room> *rooms) {
   // Validate the selected room.
   if (!isInRange(room, rooms->size())) {
     cout << "Please choose a room between 1 and " << rooms->size() << endl;
+    waitEnter();
     return;
   }
 
   vector<Device> &devices = (*rooms)[room - 1].Devices;
   if (devices.empty()) {
     cout << "No devices in this room yet" << endl;
+    waitEnter();
     return;
   }
   // asks the user to chose a device by number.
@@ -384,6 +396,7 @@ void ManualMode(vector<Room> *rooms) {
   // Validate the selected device.
   if (!isInRange(device, devices.size())) {
     cout << "Please choose a device between 1 and " << devices.size() << endl;
+    waitEnter();
     return;
   }
 
@@ -396,7 +409,6 @@ void ManualMode(vector<Room> *rooms) {
   if (!isInRange(status, 3)) {
     cout << "Please press either 1 or 2" << endl;
     waitEnter();
-
     return;
   }
 
@@ -429,6 +441,7 @@ void ManualMode(vector<Room> *rooms) {
     break;
   default:
     cout << "Incorrect choice" << endl;
+    waitEnter();
     return;
   }
 }
@@ -469,6 +482,7 @@ time_t getTimeInput() {
 void TimerMode(vector<Room> *rooms) {
   if (rooms->empty()) {
     cout << "Please add rooms first" << endl;
+    waitEnter();
     return;
   }
 
@@ -478,12 +492,14 @@ void TimerMode(vector<Room> *rooms) {
   // Validate the selected room.
   if (room < 1 || room > (int)rooms->size()) {
     cout << "Please choose a room between 1 and " << rooms->size() << endl;
+    waitEnter();
     return;
   }
 
   vector<Device> &devices = (*rooms)[room - 1].Devices;
   if (devices.empty()) {
     cout << "No devices in this room yet" << endl;
+    waitEnter();
     return;
   }
 
@@ -493,6 +509,7 @@ void TimerMode(vector<Room> *rooms) {
   // Validate the selected device.
   if (device < 1 || device > (int)devices.size()) {
     cout << "Please choose a device between 1 and " << devices.size() << endl;
+    waitEnter();
     return;
   }
 
