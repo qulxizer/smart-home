@@ -1,0 +1,31 @@
+# depslib dependency file v1.0
+1795412781 source:/Users/mahdi/Dev/en6001/project/smart-home/main.cpp
+	<iostream>
+
+1795382335 /Users/mahdi/Dev/en6001/project/smart-home/menus/main_menu.h
+
+1795383795 source:/Users/mahdi/Dev/en6001/project/smart-home/menus/main_menu.cpp
+	<iostream>
+
+1796833466 source:c:\users\mahdi\downloads\smart-home-main\main.cpp
+	<ctime>
+	<iomanip>
+	<iostream>
+	<limits>
+	<string>
+	<vector>
+
+1796832224 source:c:\users\mahdi\downloads\smart-home-main\test.cpp
+	"main.cpp"
+	<cassert>
+	<cmath>
+	<sstream>
+
+1796833112 c:\users\mahdi\downloads\smart-home-main\main.cpp
+	<ctime>
+	<iomanip>
+	<iostream>
+	<limits>
+	<string>
+	<vector>
+
