@@ -72,11 +72,9 @@ bool isInRange(int choice, int max) {
 - @return void
  */
 void waitEnter() {
-#ifndef UNIT_TEST
   cout << endl;
   printCentered("Press Enter to continue...");
   cin.get();
-#endif
 }
 
 /**
@@ -98,7 +96,14 @@ int getInt() {
 - @brief Clears the console screen.
 - @return void
  */
-void clearCout() { std::cout << "\033[2J\033[H" << std::flush; }
+
+void clearCout() {
+#ifdef _WIN32
+  system("cls");
+#else
+  std::cout << "\033[2J\033[H" << std::flush;
+#endif // WIN32
+}
 
 // Function declarations.
 int MainMenu();
@@ -162,12 +167,10 @@ void App() {
 - @brief Main entry point of the program.
 - @return int
  */
-#ifndef UNIT_TEST
 int main() {
   App();
   return 0;
 }
-#endif
 
 /**
 - @brief Displays the main menu and current date and time.
@@ -192,9 +195,13 @@ int MainMenu() {
   // Get the current date and time.
   std::time_t now = std::time(nullptr);
   char dateBuf[32], timeBuf[32];
+#ifdef _WIN32
+  std::strftime(dateBuf, sizeof(dateBuf), "%#m/%#d/%Y", std::localtime(&now));
+  std::strftime(timeBuf, sizeof(timeBuf), "%#I:%M %p", std::localtime(&now));
+#else
   std::strftime(dateBuf, sizeof(dateBuf), "%-m/%-d/%Y", std::localtime(&now));
   std::strftime(timeBuf, sizeof(timeBuf), "%-I:%M %p", std::localtime(&now));
-
+#endif
   printLine('-');
   printCentered(dateBuf);
   printCentered(timeBuf);
